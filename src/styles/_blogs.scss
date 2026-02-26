@@ -1,45 +1,150 @@
-.BlogsPage {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-gap: 2.5rem;
-  @media screen and (max-width: 1080px) {
-    grid-template-columns: repeat(1, 1fr);
-    grid-gap: 2rem;
+.EducationPage {
+  animation: fadeInUp 0.7s ease both;
+}
+
+.timeline {
+  position: relative;
+  padding: 2rem 0 4rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--gradient-main);
+    transform: translateX(-50%);
+    opacity: 0.4;
+
+    @media screen and (max-width: 768px) {
+      left: 20px;
+    }
   }
-  .blog {
-    background-color: #111b45;
-    width: 90%;
-    padding: 1rem;
-    overflow: hidden;
-    .blog-content {
-      overflow: hidden;
-      padding-bottom: 1rem;
-      .blog-sub {
-        font-size: 0.9rem;
-      }
-      img {
-        width: 150px;
-        transition: all 0.2s ease-in-out;
-        &:hover {
-          transform: scale(1.1);
-        }
-        padding-bottom: 0.5rem;
-      }
-      .blog-link {
-        color: inherit;
-        font-family: inherit;
-        text-decoration: none;
-        font-size: 1.3rem;
-        padding-bottom: 1rem;
-        transition: all 0.4s ease-in-out;
-        &:hover {
-          color: #100f14;
-        }
-      }
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: calc(50% + 2.5rem);
+  margin-bottom: 2.5rem;
+  position: relative;
+  animation: fadeInLeft 0.6s ease both;
+
+  &.right {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 2.5rem);
+    animation: fadeInRight 0.6s ease both;
+  }
+
+  @media screen and (max-width: 768px) {
+    justify-content: flex-start !important;
+    padding: 0 0 0 60px !important;
+  }
+
+  // Timeline dot
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+    background: var(--gradient-main);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.6);
+
+    @media screen and (max-width: 768px) {
+      left: 14px;
+    }
+  }
+}
+
+.timeline-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.8rem;
+  max-width: 420px;
+  width: 100%;
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+    transform: translateY(-4px);
+  }
+
+  .timeline-period {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+
+    img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    .timeline-degree {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      letter-spacing: -0.2px;
+    }
+  }
+
+  .timeline-school {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: block;
+    line-height: 1.5;
+    transition: var(--transition);
+
+    &:hover {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
   }
 }
 
 .b-title {
-  margin-bottom: 4rem;
+  margin-bottom: 3rem;
 }
+
+  .timeline-thesis {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 0.6rem;
+    line-height: 1.55;
+    border-left: 2px solid var(--border-accent);
+    padding-left: 0.7rem;
+  }

@@ -1,45 +1,95 @@
-import React from "react";
+import React from 'react';
 import {
   faGithubSquare,
   faFacebookSquare,
-  faInstagramSquare,
   faLinkedin,
-} from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+  faInstagramSquare,
+} from '@fortawesome/free-brands-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Link } from 'react-router-dom';
 
 function HomePage() {
   return (
     <div className="HomePage">
+      <div className="hero-bg-shape shape-1" />
+      <div className="hero-bg-shape shape-2" />
+
       <header className="hero">
-        <h1 className="hero-text">
-          Hi, I am
-          <span> RAHAT.</span>
+        <div className="hero-badge">Open to opportunities</div>
+
+        <h1 className="hero-title">
+          Hi, I'm
+          <span className="hero-name">Rahat.</span>
         </h1>
-        <p className="h-sub-text">
-         I started to develop Web Applications for one of my universities Club's Webpage. Starting from smaller
-          projects, I ended up developing a fully functional Web Based
-          Solution.I use my skills with pure dedication and deliver work on
-          time. Currently I'm learning blockchain.
+
+        <p className="hero-subtitle">
+          Software Engineer · Lecturer · Blockchain Researcher
         </p>
-        <div className="icons">
-          <a href="https://github.com/Zayed-Rahat" className="icon-holder">
-            <FontAwesomeIcon icon={faGithubSquare} className="icon gh" />
+
+        <p className="hero-desc">
+          B.Sc. CSE graduate from CUET with expertise in software engineering,
+          blockchain, machine learning, and generative AI. Currently working as a
+          Software Engineer at DigidenIT and Adjunct Lecturer at IIUC. I turn
+          real-world problems into scalable, production-ready solutions.
+        </p>
+
+        <div className="hero-cta">
+          <a
+            href="/CV__Rahat_.pdf"
+            className="btn-primary"
+            target="_blank"
+            rel="noreferrer"
+            download
+          >
+            ↓ Download Resume
           </a>
-          <a href="https://www.facebook.com/rahat.9215" className="icon-holder">
-            <FontAwesomeIcon icon={faFacebookSquare} className="icon fb" />
+          <Link to="/contact" className="btn-secondary">
+            Let's Talk →
+          </Link>
+        </div>
+
+        <div className="hero-socials">
+          <a
+            href="https://github.com/Zayed-Rahat"
+            className="social-link gh"
+            target="_blank"
+            rel="noreferrer"
+            title="GitHub"
+          >
+            <FontAwesomeIcon icon={faGithubSquare} />
           </a>
           <a
-            href="https://bd.linkedin.com/in/ahammed-zayed-uddin-rahat-b254741b0"
-            className="icon-holder"
+            href="https://www.facebook.com/rahat.9215"
+            className="social-link fb"
+            target="_blank"
+            rel="noreferrer"
+            title="Facebook"
           >
-            <FontAwesomeIcon icon={faLinkedin} className="icon fb" />
+            <FontAwesomeIcon icon={faFacebookSquare} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ahammed-zayed-uddin-rahat-18cse"
+            className="social-link li"
+            target="_blank"
+            rel="noreferrer"
+            title="LinkedIn"
+          >
+            <FontAwesomeIcon icon={faLinkedin} />
           </a>
           <a
             href="https://www.instagram.com/zayed_rahat/?hl=en"
-            className="icon-holder"
+            className="social-link ig"
+            target="_blank"
+            rel="noreferrer"
+            title="Instagram"
           >
-            <FontAwesomeIcon icon={faInstagramSquare} className="icon gh" />
+            <FontAwesomeIcon icon={faInstagramSquare} />
           </a>
+        </div>
+
+        <div className="scroll-indicator">
+          <div className="scroll-line" />
+          <span className="scroll-label">scroll</span>
         </div>
       </header>
     </div>

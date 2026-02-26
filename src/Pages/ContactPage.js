@@ -1,46 +1,128 @@
-import React from "react";
-import ContactItem from "../Components/ContactItem";
-import phone from "../img/phone.svg";
-import email from "../img/emailme.svg";
-import location from "../img/location.svg";
-import Tittle from "../Components/Tittle";
+import React, { useState } from 'react';
+import ContactItem from '../Components/ContactItem';
+import phone from '../img/phone.svg';
+import email from '../img/emailme.svg';
+import location from '../img/location.svg';
+import Tittle from '../Components/Tittle';
 
 function ContactPage() {
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const validate = () => {
+    const errs = {};
+    if (!form.name.trim()) errs.name = 'Name is required';
+    if (!form.email.trim()) {
+      errs.email = 'Email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      errs.email = 'Enter a valid email';
+    }
+    if (!form.message.trim()) errs.message = 'Message is required';
+    return errs;
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+    setSubmitted(true);
+    setForm({ name: '', email: '', subject: '', message: '' });
+  };
+
   return (
-    <div>
+    <div className="ContactPageWrapper">
       <div className="title">
-        <Tittle title={"Contact"} />
+        <Tittle title="Contact" />
       </div>
-      <div className="ContactPage">
-        <div className="map-sect">
-          {/*  eslint-disable-next-line */}
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7374.164215681028!2d91.96961469999995!3d22.4635486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30ad2fcabeece6c9%3A0xd6662ebaf1d07ff4!2sSheikh%20Russel%20Hall!5e0!3m2!1sen!2sbd!4v1694956920947!5m2!1sen!2sbd"
-            width="600"
-            height="450"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-          ></iframe>
-        </div>
-        <div className="contact-sect">
-          <ContactItem
-            icon={phone}
-            text1={"+088 01558413914"}
-            text2={"+088 01521566506"}
-            title={"Phone"}
-          />
-          <ContactItem
-            icon={email}
-            text1={"zayedrahat088@gmail.com"}
-            title={"Email"}
-          />
+
+      <div className="contact-grid">
+        <div className="contact-info-list">
+          <ContactItem icon={phone} title="Phone" text1="+088 01558413914" text2="+088 01521566506" />
+          <ContactItem icon={email} title="Email" text1="zayedrahat088@gmail.com" />
           <ContactItem
             icon={location}
-            text1={"Sheikh Russel Hall,CUET,Pahartali, Chittagong, Bangladesh"}
-            text2={"Bangladesh"}
-            title={"Address"}
+            title="Address"
+            text1="Sheikh Russel Hall, CUET"
+            text2="Pahartali, Chittagong, Bangladesh"
           />
+        </div>
+
+        <div className="contact-form-section">
+          {submitted ? (
+            <div className="form-success">
+              ✓ Message sent! I'll get back to you soon.
+            </div>
+          ) : (
+            <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="name">Name</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                    value={form.name}
+                    onChange={handleChange}
+                    className={errors.name ? 'error' : ''}
+                  />
+                  {errors.name && <span className="field-error">{errors.name}</span>}
+                </div>
+                <div className="form-group">
+                  <label htmlFor="email">Email</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="your@email.com"
+                    value={form.email}
+                    onChange={handleChange}
+                    className={errors.email ? 'error' : ''}
+                  />
+                  {errors.email && <span className="field-error">{errors.email}</span>}
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="subject">Subject</label>
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  placeholder="What's this about?"
+                  value={form.subject}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Your message..."
+                  value={form.message}
+                  onChange={handleChange}
+                  className={errors.message ? 'error' : ''}
+                />
+                {errors.message && <span className="field-error">{errors.message}</span>}
+              </div>
+
+              <button type="submit" className="form-submit">
+                Send Message →
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </div>
