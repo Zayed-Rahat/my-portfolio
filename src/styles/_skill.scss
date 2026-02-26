@@ -1,35 +1,57 @@
-.SkillsSection{
-   
+.SkillsSection {
+  animation: fadeInUp 0.6s ease both;
 }
 
-.skills-container{
-    .skill-title{
-        font-size: 1.4rem;
-        font-weight: 400;
-    }
+.skills-container {
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
 
-    .skill-bar{
-        display: flex;
-        align-items: center;
-        .skill-text{
-        }
-        .skill-progress{
-            width: 100%;
-           .progress{
-               width: 100%;
-               height: .5rem;
-               background-color: red;
-               margin-left: 1rem;
-               background-color: #0381ff3f;
-               position: relative;
-               .inner-pregress{
-                    position: absolute;
-                    background-color: #037FFF;
-                    height: 100%;
-                    bottom: 0;
-                    left: 0;
-               }
-           }
-        }
+  .skill-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+  }
+
+  .skill-percent {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .skill-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(124, 58, 237, 0.1);
+    border-radius: 100px;
+    overflow: hidden;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+
+    .skill-fill {
+      height: 100%;
+      background: var(--gradient-main);
+      border-radius: 100px;
+      animation: skill-fill 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 8px;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        filter: blur(3px);
+      }
     }
+  }
 }
