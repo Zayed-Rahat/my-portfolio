@@ -2,6 +2,82 @@
   animation: fadeInUp 0.7s ease both;
 }
 
+// ── Tabs ──────────────────────────────────────────────────
+.exp-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.exp-tab-btn {
+  padding: 0.5rem 1.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 100px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.3px;
+
+  &:hover {
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+  }
+
+  &.active {
+    background: var(--gradient-main);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+.exp-tab-content {
+  animation: fadeInUp 0.35s ease both;
+}
+
+// ── Stats bar ─────────────────────────────────────────────
+.exp-stats-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.exp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1.4rem;
+  min-width: 90px;
+
+  .exp-stat-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+
+  .exp-stat-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    white-space: nowrap;
+  }
+}
+
 // ── Section grouping ─────────────────────────────────────
 .exp-section {
   margin-bottom: 3.5rem;

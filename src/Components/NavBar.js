@@ -40,7 +40,7 @@ function Navbar({ theme, toggleTheme }) {
             <span className="theme-icon">{theme === 'dark' ? '☀' : '☾'}</span>
             {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
           </button>
-          <p className="footer-copy">© 2025 Rahat</p>
+          <p className="footer-copy">© 2026 Rahat</p>
         </div>
       </nav>
     </div>
