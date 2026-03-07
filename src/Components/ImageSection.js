@@ -4,7 +4,7 @@ import about from '../img/about.jpg';
 const details = [
   { label: 'Full Name',    value: 'Ahammed Zayed Uddin Rahat' },
   { label: 'Degree',       value: 'B.Sc. CSE — CUET (2019–2024)' },
-  { label: 'Current Role', value: 'Software Engineer @ DigidenIT' },
+  { label: 'Current Role', value: 'Software Engineer @ Chittagong Port Authority' },
   { label: 'Nationality',  value: 'Bangladeshi' },
   { label: 'Languages',    value: 'Bangla, English, Hindi' },
   { label: 'Address',      value: 'Chittagong, Bangladesh' },

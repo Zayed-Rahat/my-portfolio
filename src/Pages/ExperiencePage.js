@@ -1,14 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Tittle from '../Components/Tittle';
 
 const workExperience = [
+  {
+    id: 0,
+    role: 'Software Engineer',
+    company: 'Chittagong Port Authority (CPA), Chattogram',
+    type: 'On-site',
+    period: 'Mar 2026 — Present',
+    current: true,
+    points: [
+      'Appointed as Software Engineer at the CPA site (Bandar Bhaban, Chattogram-4100).',
+      'Working under the supervision of consultants from the Dept. of CSE, CUET.',
+    ],
+  },
   {
     id: 1,
     role: 'Software Engineer — Backend',
     company: 'DigidenIT, Chittagong',
     type: 'Hybrid',
-    period: 'Jan 2025 — Present',
-    current: true,
+    period: 'Jan 2025 — Feb 2026',
+    current: false,
     points: [
       'Contributed to two products developing backend functionality using Java Spring Boot.',
       'Designed and implemented RESTful APIs and wrote optimized SQL queries for data retrieval.',
@@ -41,19 +53,19 @@ const workExperience = [
       'Built a Point of Sales / Inventory Management System as the final project.',
     ],
   },
-  {
-    id: 4,
-    role: 'Industrial Attachment — ML Engineer',
-    company: 'Upay — UCB Fintech Company Limited',
-    type: 'On-site',
-    period: 'Sep 2023 — Oct 2023',
-    current: false,
-    link: 'https://github.com/Zayed-Rahat',
-    points: [
-      'Developed a credit scoring system to determine Upay users\' loan eligibility using machine learning.',
-      'Built an automated user interface to facilitate faster decision-making for stakeholders.',
-    ],
-  },
+  // {
+  //   id: 4,
+  //   role: 'Industrial Attachment — ML Engineer',
+  //   company: 'Upay — UCB Fintech Company Limited',
+  //   type: 'On-site',
+  //   period: 'Sep 2023 — Oct 2023',
+  //   current: false,
+  //   link: 'https://github.com/Zayed-Rahat',
+  //   points: [
+  //     'Developed a credit scoring system to determine Upay users\' loan eligibility using machine learning.',
+  //     'Built an automated user interface to facilitate faster decision-making for stakeholders.',
+  //   ],
+  // },
 ];
 
 const publications = [
@@ -144,55 +156,101 @@ function ExpCard({ item }) {
   );
 }
 
+// Counting from Jan 2024
+function getTotalExperience() {
+  const start = new Date(2024, 0); // Jan 2024
+  const now = new Date();
+  const totalMonths =
+    (now.getFullYear() - start.getFullYear()) * 12 +
+    (now.getMonth() - start.getMonth());
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  if (years === 0) return `${months}m`;
+  if (months === 0) return `${years} yr${years > 1 ? 's' : ''}`;
+  return `${years} yr${years > 1 ? 's' : ''} ${months}m`;
+}
+
+const TABS = [
+  { key: 'work', label: 'Work & Teaching' },
+  { key: 'publications', label: 'Research & Publications' },
+  { key: 'extra', label: 'Extracurricular' },
+];
+
 function ExperiencePage() {
+  const [activeTab, setActiveTab] = useState('work');
+
   return (
     <div className="ExperiencePage">
       <div className="title">
         <Tittle title="Experience" />
       </div>
 
-      {/* Work & Teaching */}
-      <div className="exp-section">
-        <p className="exp-section-title">Work &amp; Teaching</p>
-        <div className="exp-list">
-          {workExperience.map((item) => (
-            <ExpCard key={item.id} item={item} />
-          ))}
-        </div>
+      <div className="exp-tabs">
+        {TABS.map((tab) => (
+          <button
+            key={tab.key}
+            className={`exp-tab-btn${activeTab === tab.key ? ' active' : ''}`}
+            onClick={() => setActiveTab(tab.key)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
-      {/* Publications */}
-      <div className="exp-section">
-        <p className="exp-section-title">Research &amp; Publications</p>
-        <div className="pub-list">
-          {publications.map((pub) => (
-            <div className="pub-card" key={pub.id}>
-              <div className="pub-icon">📄</div>
-              <div className="pub-body">
-                <p className="pub-title">{pub.title}</p>
-                <p className="pub-meta">{pub.venue}</p>
-                <div>
-                  <span className={`pub-status ${pub.status}`}>
-                    {pub.statusLabel}
-                  </span>
-                  {pub.firstAuthor && (
-                    <span className="pub-status first-author">First Author</span>
-                  )}
+      <div className="exp-tab-content">
+        {activeTab === 'work' && (
+          <>
+            <div className="exp-stats-bar">
+              <span className="exp-stat">
+                <span className="exp-stat-value">{getTotalExperience()}</span>
+                <span className="exp-stat-label">Total Experience</span>
+              </span>
+              <span className="exp-stat">
+                <span className="exp-stat-value">{workExperience.length}</span>
+                <span className="exp-stat-label">Positions</span>
+              </span>
+              <span className="exp-stat">
+                <span className="exp-stat-value">{workExperience.filter(i => i.current).length}</span>
+                <span className="exp-stat-label">Active</span>
+              </span>
+            </div>
+            <div className="exp-list">
+              {workExperience.map((item) => (
+                <ExpCard key={item.id} item={item} />
+              ))}
+            </div>
+          </>
+        )}
+
+        {activeTab === 'publications' && (
+          <div className="pub-list">
+            {publications.map((pub) => (
+              <div className="pub-card" key={pub.id}>
+                <div className="pub-icon">📄</div>
+                <div className="pub-body">
+                  <p className="pub-title">{pub.title}</p>
+                  <p className="pub-meta">{pub.venue}</p>
+                  <div>
+                    <span className={`pub-status ${pub.status}`}>
+                      {pub.statusLabel}
+                    </span>
+                    {pub.firstAuthor && (
+                      <span className="pub-status first-author">First Author</span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
+            ))}
+          </div>
+        )}
 
-      {/* Extracurricular */}
-      <div className="exp-section">
-        <p className="exp-section-title">Extracurricular &amp; Training</p>
-        <div className="exp-list">
-          {extracurricular.map((item) => (
-            <ExpCard key={item.id} item={item} />
-          ))}
-        </div>
+        {activeTab === 'extra' && (
+          <div className="exp-list">
+            {extracurricular.map((item) => (
+              <ExpCard key={item.id} item={item} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

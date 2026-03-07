@@ -29,7 +29,7 @@ function HomePage() {
         <p className="hero-desc">
           B.Sc. CSE graduate from CUET with expertise in software engineering,
           blockchain, machine learning, and generative AI. Currently working as a
-          Software Engineer at DigidenIT and Adjunct Lecturer at IIUC. I turn
+          Software Engineer at Chittagong Port Authority (CPA). I turn
           real-world problems into scalable, production-ready solutions.
         </p>
 
